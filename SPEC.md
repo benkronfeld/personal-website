@@ -62,7 +62,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 ### Intro (photo to the right on desktop)
 > I’m Ben Kronfeld, a 19-year-old content creator and aspiring founder from New Jersey, USA.
 >
-> In the fall, I realized I was destined to work in a startup environment. Now, I’m documenting my journey on [Instagram].
+> In the fall, I realized I wanted to work in a startup environment. Now, I’m documenting my journey on [Instagram].
 >
 > Aside from content creation, I enjoy building software. I’m currently working to open-source my networking platform, Levyr, because I believe great networking applications shouldn’t cost an arm and a leg.
 >
@@ -73,14 +73,14 @@ Link "Levyr" (underlined) to https://www.levyr.network/.
 ### Experience (oldest first)
 | # | Date | Title | Description | Image |
 |---|---|---|---|---|
-| 1 | Sep 2021 | Enroll at Northern Valley Demarest | Played baseball, made some friends, and studied occasionally. | `nvd.png` |
+| 1 | Sep 2021 | Enroll at Northern Valley Demarest | Played baseball, made some friends, and studied from time to time. | `nvd.png` |
 | 2 | Sep 2021 | BKron Eats | Started a food review Instagram page. My main identity throughout high school. | `IMG_6679.png` |
-| 3 | Oct 2023 | Lumegrip | Built an e-commerce store with my friend selling grip-strength products. $2k in revenue over 7 months. | `LumegripIcon.png` |
-| 4 | Jun 2025 | Growth at Radiance | Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns and doing business dev tasks. | `www.withradiance.com-256x256.png` |
-| 5 | Aug 2025 | Enroll at Lehigh | Enrolled at Lehigh as a business analytics and marketing major. Made great friends, joined a fraternity, and got involved. | `LehighLogo.jpg` |
-| 6 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s AI club. | `Aiclub.jpg` |
+| 3 | Oct 2023 | Lumegrip | Built an e-commerce store selling grip-strength products. $2k in revenue over 7 months. | `LumegripIcon.png` |
+| 4 | Jun 2025 | Growth at Radiance | Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns. | `www.withradiance.com-256x256.png` |
+| 5 | Aug 2025 | Enroll at Lehigh | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
+| 6 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
 | 7 | Dec 2026 | Content creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
-| 8 | Jan 2027 | Levyr | Currently building Levyr, an open-source networking application to replace expensive outreach platforms. Releasing January 2027. | `Levyr_Icon_Black.png` |
+| 8 | Jan 2027 | Levyr | Building Levyr, an open-source networking platform to replace expensive outreach tools. | `Levyr_Icon_Black.png` |
 
 ### Media
 Section heading "Media", then "What I’m reading:" and "What I’m watching:". The titles and author below are used in alt text only; they are not shown.
@@ -108,7 +108,7 @@ font-family: 'Akt', sans-serif;
 - Name: 40px / 400 / line-height 1.2
 - Section headings (Experience, Media): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)
-- Header and footer links: icons in a 30px box, 48px apart, black at rest, sapphire on hover
+- Header and footer links: icons in a 30px box, 40px apart, black at rest, sapphire on hover
 - Links in body text are underlined.
 - Every link opens in a new tab (`target="_blank" rel="noopener"`).
 

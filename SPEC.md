@@ -173,7 +173,7 @@ Files in `Used as` are in `src/assets/` unless a folder says otherwise.
 **Privacy:** the resume PDF shows a phone number, town and ZIP, and school email. Publish a web copy without the phone number and ZIP unless Ben says otherwise. Strip location metadata from the photo, and keep the original resume and photo out of the Git repo.
 
 ## 8. Deployment
-1. Push to GitHub and import as a new Vercel project (Astro preset). The local Git repo exists; it has no remote yet.
+1. Import https://github.com/benkronfeld/personal-website as a new Vercel project (Astro preset).
 2. Check the Vercel preview URL on a phone and a desktop. Get Ben's approval.
 3. In the new project's domain settings, add `benkronfeld.com` and `www.benkronfeld.com`. Vercel should offer to move them from the old project. Accept, and set `www` to redirect to the apex.
 4. Verify HTTPS and every link on the live domain. Keep the old project until this passes.

@@ -108,7 +108,7 @@ font-family: 'Akt', sans-serif;
 - Name: 40px / 400 / line-height 1.2
 - Section headings (Experience, Media): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)
-- Header and footer links: icons in a 30px box, 16px apart, black at rest, sapphire on hover
+- Header and footer links: icons in a 30px box, 48px apart, black at rest, sapphire on hover
 - Links in body text are underlined.
 - Every link opens in a new tab (`target="_blank" rel="noopener"`).
 
@@ -130,8 +130,8 @@ font-family: 'Akt', sans-serif;
 - One column, at most 480px wide and centered. Side padding 24px; type sizes are the same as desktop.
 - Header: name, then icons, centered.
 - Intro: photo below the text, centered, full width up to 384px, 16:15.
-- Timeline: **vertical**, image boxes and line down the left, date/title/description to the right. No sideways scrolling.
-- Media: book, then video, 48px apart. Thumbnail full width up to 384px at 16:9, with its description below. The cover is as tall as the thumbnail, with its description beside it, or below when less than 200px is left.
+- Timeline: **vertical**, image boxes and line down the left, date/title/description to the right, with the top of the date level with the top of the box. No sideways scrolling.
+- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 with 6 lines of text, the thumbnail 171×96 with 5 lines at line-height 1.2 (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes.
 - Footer: copyright above icons, centered.
 - No horizontal page scroll at any width from 320px up.
 

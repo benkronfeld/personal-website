@@ -18,7 +18,7 @@ import { book, video } from '../data/media';
             width={180}
             height={270}
             widths={[96, 192, 288, 432, 540]}
-            sizes="(min-width: 900px) 96px, 144px"
+            sizes="(min-width: 900px) 96px, 106px"
             loading="lazy"
           />
         </a>
@@ -36,7 +36,7 @@ import { book, video } from '../data/media';
             width={384}
             height={216}
             widths={[256, 512, 768, 1152, 1280]}
-            sizes="(min-width: 900px) 256px, (max-width: 431.98px) calc(100vw - 48px), 384px"
+            sizes="(min-width: 900px) 256px, 190px"
             loading="lazy"
           />
         </a>
@@ -89,9 +89,7 @@ import { book, video } from '../data/media';
     background: var(--placeholder);
   }
 
-  /* Drops below the cover when there is less than 200px beside it. */
   .description {
-    flex: 1 1 200px;
     min-width: 0;
     max-width: 384px;
   }
@@ -109,13 +107,33 @@ import { book, video } from '../data/media';
     background: var(--placeholder);
   }
 
+  /*
+   * Each description sits beside its image and is as tall as it. Everything
+   * scales together with --u, so the lines wrap the same way at every width.
+   */
   @media (max-width: 899.98px) {
+    .media {
+      --u: calc(min(100vw - 48px, 360px) / 327);
+      --media-h: calc(144 * var(--u)); /* 6 lines of description */
+    }
+
+    .item {
+      flex-wrap: nowrap;
+      gap: calc(16 * var(--u));
+      width: calc(327 * var(--u));
+    }
+
+    .item .description {
+      flex: 1;
+      font-size: calc(16 * var(--u));
+    }
+
     .video {
-      flex-direction: column;
+      --media-h: calc(96 * var(--u)); /* 5 tighter lines of description */
     }
 
     .video .description {
-      flex: none;
+      line-height: 1.2;
     }
   }
 

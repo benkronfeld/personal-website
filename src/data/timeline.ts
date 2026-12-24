@@ -24,7 +24,7 @@ export const timeline: TimelineEntry[] = [
   {
     date: 'Sep 2021',
     title: 'Enroll at Northern Valley Demarest',
-    description: 'Played baseball, made some friends, and studied occasionally.',
+    description: 'Played baseball, made some friends, and studied from time to time.',
     image: northernValley,
     alt: 'Northern Valley Demarest logo',
     fit: 'contain',
@@ -41,7 +41,7 @@ export const timeline: TimelineEntry[] = [
     date: 'Oct 2023',
     title: 'Lumegrip',
     description:
-      'Built an e-commerce store with my friend selling grip-strength products. $2k in revenue over 7 months.',
+      'Built an e-commerce store selling grip-strength products. $2k in revenue over 7 months.',
     image: lumegrip,
     alt: 'Lumegrip logo',
     fit: 'cover',
@@ -50,7 +50,7 @@ export const timeline: TimelineEntry[] = [
     date: 'Jun 2025',
     title: 'Growth at Radiance',
     description:
-      'Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns and doing business dev tasks.',
+      'Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns.',
     image: radiance,
     alt: 'Radiance logo',
     fit: 'cover',
@@ -59,7 +59,7 @@ export const timeline: TimelineEntry[] = [
     date: 'Aug 2025',
     title: 'Enroll at Lehigh',
     description:
-      'Enrolled at Lehigh as a business analytics and marketing major. Made great friends, joined a fraternity, and got involved.',
+      'Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved.',
     image: lehigh,
     alt: 'Lehigh University logo',
     fit: 'contain',
@@ -68,7 +68,7 @@ export const timeline: TimelineEntry[] = [
   {
     date: 'Aug 2026',
     title: 'AI Club',
-    description: 'Alumni relations chair and Swiss Army knife for Lehigh’s AI club.',
+    description: 'Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization.',
     image: aiClub,
     alt: 'Lehigh AI club logo',
     fit: 'cover',
@@ -85,7 +85,7 @@ export const timeline: TimelineEntry[] = [
     date: 'Jan 2027',
     title: 'Levyr',
     description:
-      'Currently building Levyr, an open-source networking application to replace expensive outreach platforms. Releasing January 2027.',
+      'Building Levyr, an open-source networking platform to replace expensive outreach tools.',
     image: levyr,
     alt: 'Levyr icon',
     fit: 'cover',

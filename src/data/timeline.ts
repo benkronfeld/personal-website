@@ -17,8 +17,6 @@ export interface TimelineEntry {
   fit: 'contain' | 'cover';
   /** Image box fill, for `contain` images that have their own background. */
   background?: string;
-  /** 600px description instead of 480px. */
-  wide?: boolean;
 }
 
 /** Oldest first. */
@@ -61,12 +59,11 @@ export const timeline: TimelineEntry[] = [
     date: 'Aug 2025',
     title: 'Enroll at Lehigh',
     description:
-      'Enrolled at Lehigh as a finance major. Fell in love with AI over winter break and switched to business analytics and marketing. Made great friends, joined a fraternity (Delta Upsilon), and got decently involved.',
+      'Enrolled at Lehigh as a business analytics and marketing major. Made great friends, joined a fraternity, and got involved.',
     image: lehigh,
     alt: 'Lehigh University logo',
     fit: 'contain',
     background: '#542104', // sampled from the logo file (sRGB)
-    wide: true,
   },
   {
     date: 'Aug 2026',
@@ -88,10 +85,9 @@ export const timeline: TimelineEntry[] = [
     date: 'Jan 2027',
     title: 'Levyr',
     description:
-      'Currently building Levyr, an open-source, end-to-end networking application to replace your expensive outreach platform. Releasing in January 2027.',
+      'Currently building Levyr, an open-source networking application to replace expensive outreach platforms. Releasing January 2027.',
     image: levyr,
     alt: 'Levyr icon',
     fit: 'cover',
-    wide: true,
   },
 ];

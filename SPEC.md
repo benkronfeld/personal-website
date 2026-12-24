@@ -17,7 +17,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 | Framework | Astro (latest stable, 7.x as of Dec 2026), static output, TypeScript |
 | Runtime | Node 22 LTS, latest patch |
 | Styling | Plain CSS with custom properties. No Tailwind, no UI kit |
-| Font | Akt from Google Fonts, weights 400 and 500, `display=swap` |
+| Font | Akt from Google Fonts, weights 300 and 400, `display=swap` |
 | Images | `astro:assets` (`<Image />`) for resizing and compression |
 | JavaScript | Only the timeline drag-to-scroll script |
 | Hosting | Vercel |
@@ -61,7 +61,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 ### Intro (photo to the right on desktop)
 > I’m Ben Kronfeld, a 19-year-old content creator and aspiring founder from New Jersey, USA.
 >
-> In the fall, I realized I was destined to work in a startup environment. Now, I’m documenting my journey every single day on my [Instagram].
+> In the fall, I realized I was destined to work in a startup environment. Now, I’m documenting my journey on [Instagram].
 >
 > Aside from content creation, I enjoy building software. I’m currently working to open-source my networking platform, Levyr, because I believe great networking applications shouldn’t cost an arm and a leg.
 >
@@ -74,18 +74,18 @@ Link "Levyr" (underlined) to https://www.levyr.network/.
 |---|---|---|---|---|
 | 1 | Sep 2021 | Enroll at Northern Valley Demarest | Played baseball, made some friends, and studied occasionally. | `nvd.png` |
 | 2 | Sep 2021 | BKron Eats | Started a food review Instagram page. My main identity throughout high school. | `IMG_6679.png` |
-| 3 | Oct 2023 | Lumegrip | Built an e-commerce store with my friend selling grip-strength products. $2k in revenue over 7 months. | `IMG_0037.png` |
+| 3 | Oct 2023 | Lumegrip | Built an e-commerce store with my friend selling grip-strength products. $2k in revenue over 7 months. | `LumegripIcon.png` |
 | 4 | Jun 2025 | Growth at Radiance | Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns and doing business dev tasks. | `www.withradiance.com-256x256.png` |
-| 5 | Aug 2025 | Enroll at Lehigh | Enrolled at Lehigh as a finance major. Fell in love with AI over winter break and switched to business analytics and marketing. Made great friends, joined a fraternity (Delta Upsilon), and got decently involved. | `LehighLogo.jpg` |
+| 5 | Aug 2025 | Enroll at Lehigh | Enrolled at Lehigh as a business analytics and marketing major. Made great friends, joined a fraternity (Delta Upsilon), and got decently involved. | `LehighLogo.jpg` |
 | 6 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s AI club. | `Aiclub.jpg` |
 | 7 | Dec 2026 | Content creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
-| 8 | Jan 2027 | Levyr | Currently building Levyr, an open-source, end-to-end networking application to replace your expensive outreach platform. Releasing in January 2027. | `Levyr_Icon_Black.png` |
+| 8 | Jan 2027 | Levyr | Currently building Levyr, an open-source networking application to replace expensive outreach platforms. Releasing January 2027. | `Levyr_Icon_Black.png` |
 
 ### Media
-- **What I’m reading:** *Burn Rate: Launching a Startup and Losing My Mind* by Andy Dunn. Cover: `burnrate.jpg`
-  > Andy Dunn’s memoir recounts how he built Bonobos while living with bipolar disorder, and what that showed him about startup pressure and mental health.
-- **What I’m watching:** *How to build a personal brand from zero*. Thumbnail: `minothumbnail.jpg`. Thumbnail and title link to https://www.youtube.com/watch?v=_Z2_xCCmmiE
-  > Mino Lee shows how to build a personal brand in 2027.
+- **What I’m reading:** *Burn Rate: Launching a Startup and Losing My Mind* by Andy Dunn. Cover: `burnrate.jpg`. Cover links to https://www.barnesandnoble.com/w/burn-rate-andy-dunn/1139996505
+  > Recounts how Andy Dunn built Bonobos while living with bipolar disorder, and what that showed him about startup pressure and mental health.
+- **What I’m watching:** *How to build a personal brand from zero*. Thumbnail: `minothumbnail.jpg`. Thumbnail links to https://www.youtube.com/watch?v=_Z2_xCCmmiE
+  > Content expert Mino Lee shows how to build a personal brand in 2027.
 
 ### Footer
 © Ben Kronfeld 2026 · Instagram · LinkedIn · GitHub · Resume
@@ -99,33 +99,36 @@ Link "Levyr" (underlined) to https://www.levyr.network/.
 --text: #000000;
 --accent: #0F52BA;      /* sapphire: hover/focus only */
 --placeholder: #F0F0F0;
+--rule: #808080;        /* section lines */
 font-family: 'Akt', sans-serif;
 ```
 - Sapphire appears **only** when hovering or keyboard-focusing the name or a linked text. Nothing is blue at rest.
-- Name: 64px / 500 / line-height 1.2
-- Section headings (Experience, Media): 32px / 500 / 1.3
-- Header nav: 32px / 400
-- Body, timeline titles, media headings, footer: 24px / 400 / 1.5 (media headings 1.3)
-- Links in body text are underlined. Nav links are black and underline on hover.
+- Name: 40px / 400 / line-height 1.2
+- Section headings (Experience, Media): 20px / 400 / 1.3
+- Header and footer links: icons (30px box), black at rest, sapphire on hover
+- Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)
+- Every link opens in a new tab (`target="_blank" rel="noopener"`).
+- Links in body text are underlined.
 
 ### Desktop layout (from the prototype)
-- Content max-width 1320px, centered, 60px side padding (1440px overall).
-- Header: name left, nav right (48px gap), padding 64px top and 32px bottom, 4px black rule below.
-- Intro: grid `1fr 384px`, 96px column gap, photo 384×360, section padding 64px, 2px rule below. Paragraph gap 24px.
-- Experience: horizontal, side-scrolling timeline. Each item is 660px, centered text, in order: date, 96×96 image box (2px black border, 10% radius), title, description (max 480px; 600px for Lehigh and Levyr). A 2px line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. Section padding 64px top, 8px bottom, 2px rule below.
-- Media: book column 660px (cover 180×270, text 252px); video column (thumbnail 384×216, text 252px); 24px gap between image and text. Padding 64px.
-- Footer: 144px tall, 2px rule above, copyright left, links right.
+- Content max-width 825px, centered, 60px side padding (945px overall).
+- Header: name left, icon links right (16px apart), 1.5px gray (#808080) rule below.
+- Intro: grid `1fr 240px`, 60px column gap, photo 240 wide and as tall as the bio, 0.5px gray rule below. Paragraph gap 24px.
+- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius), title, description (372px wide, at least 40px between neighbours). A 1px line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
+- Media: book and video side by side, each image with only its description beside it (no titles). Cover and thumbnail are the same height (144px). The book description fits that height; the video description is 182px wide and ends at the right edge. 16px gap between image and text, at least 56px between the two columns.
+- Footer: 0.5px gray rule above, copyright left, links right.
+- Every section, header and footer included, has equal top and bottom padding: 57px (44px below 900px). Exception: the header's bottom padding is half that, so its rule sits closer to the name. In Experience and Media the heading sits 16px under the rule above, inside the top padding, with 32px between the heading and the content. The content keeps equal space above and below (74px). On desktop the timeline has one line less bottom padding, so the two-line entries shown first look centred.
 - Page height follows content.
 
 ### Phone and smaller screens
-- **Below 900px:** everything in one column.
+- **Below 900px:** everything in one column, at most 480px wide and centered. Header, footer and photo are centered.
   - Header: name, then links that wrap.
   - Intro: photo below the text, full width up to 384px.
   - Timeline: **vertical**, image boxes and line down the left, date/title/description to the right. No sideways scrolling.
   - Media: book, then video; thumbnail scales to full width at 16:9.
   - Footer: stacked.
-- Suggested phone sizes: side padding 24px, name 40px, headings 28px, body and nav 18px.
-- **900–1319px:** keep the horizontal timeline, shrink the photo column, and stack the two media columns.
+- Suggested phone sizes: side padding 24px, name 40px, headings 20px, body 16px.
+- **900px and up:** the desktop layout.
 - No horizontal page scroll at any width from 320px up.
 
 ### Accessibility
@@ -145,7 +148,7 @@ font-family: 'Akt', sans-serif;
 | `IMG_1954.jpeg` | `ben.jpg` | Intro photo. 5 MB portrait: crop to about 16:15, head to mid-thigh, keep the face in frame |
 | `nvd.png` | `northern-valley.png` | Timeline, `contain` |
 | `IMG_6679.png` | `bkron-eats.png` | Timeline, `contain` |
-| `IMG_0037.png` | `lumegrip.png` | Timeline, `cover` |
+| `LumegripIcon.png` | `lumegrip.png` | Timeline, `cover` |
 | `www.withradiance.com-256x256.png` | `radiance.png` | Timeline, `cover` |
 | `LehighLogo.jpg` | `lehigh.jpg` | Timeline, `contain` on a matching brown background |
 | `Aiclub.jpg` | `ai-club.jpg` | Timeline, `cover`. Only 150px, so may look soft on high-density screens |

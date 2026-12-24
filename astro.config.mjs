@@ -10,7 +10,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: 'Akt',
       cssVariable: '--font-akt',
-      weights: [400, 500],
+      weights: [300, 400],
       styles: ['normal'],
       subsets: ['latin'],
       display: 'swap',

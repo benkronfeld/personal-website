@@ -1,16 +1,12 @@
 ---
-import { navLinks } from '../data/links';
+import IconLinks from './IconLinks.astro';
 ---
 
 <header class="container">
   <div class="bar">
-    <h1 class="name"><a href="/">Ben Kronfeld</a></h1>
+    <h1 class="name"><a target="_blank" rel="noopener" href="/">Ben Kronfeld</a></h1>
     <nav aria-label="Main">
-      <ul>
-        {navLinks.map(({ label, href }) => (
-          <li><a href={href}>{label}</a></li>
-        ))}
-      </ul>
+      <IconLinks />
     </nav>
   </div>
 </header>
@@ -21,76 +17,37 @@ import { navLinks } from '../data/links';
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 48px;
-    padding-block: 64px 32px;
-    border-bottom: 4px solid var(--text);
+    gap: 16px;
+    padding-block: var(--section-space) calc(var(--section-space) / 2);
+    border-bottom: 1.5px solid var(--rule);
   }
 
   .name {
     font-size: var(--fs-name);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.2;
     white-space: nowrap;
   }
 
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 48px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
+  .name a {
     display: inline-block;
     text-decoration: none;
   }
 
-  nav a {
-    color: var(--text);
-    font-size: var(--fs-nav);
-    text-underline-offset: 4px;
-  }
-
-  nav a:hover {
-    text-decoration: underline;
-  }
-
-  nav a:hover,
-  nav a:focus-visible,
   .name a:hover,
   .name a:focus-visible {
     color: var(--accent);
   }
 
-  @media (min-width: 900px) and (max-width: 1319.98px) {
-    ul {
-      column-gap: 32px;
-    }
-  }
-
   @media (max-width: 899.98px) {
     .bar {
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding-block: 32px 16px;
+      align-items: center;
+      text-align: center;
     }
 
     .name {
       white-space: normal;
-    }
-
-    ul {
-      gap: 0 16px;
-    }
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      min-width: 44px;
-      min-height: 44px;
     }
   }
 </style>

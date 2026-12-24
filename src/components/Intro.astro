@@ -7,18 +7,18 @@ import { links } from '../data/links';
 <section class="intro" aria-label="Introduction">
   <div class="text">
     <p>I’m Ben Kronfeld, a 19-year-old content creator and aspiring founder from New Jersey, USA.</p>
-    <p>In the fall, I realized I was destined to work in a startup environment. Now, I’m documenting my journey every single day on my <a href={links.instagram}>Instagram</a>.</p>
-    <p>Aside from content creation, I enjoy building software. I’m currently working to open-source my networking platform, <a href={links.levyr}>Levyr</a>, because I believe great networking applications shouldn’t cost an arm and a leg.</p>
-    <p>Feel free to reach out at <a class="email" href={links.email}>ben.e.kronfeld@gmail.com</a>. I’m a quick replier.</p>
+    <p>In the fall, I realized I was destined to work in a startup environment. Now, I’m documenting my journey on <a target="_blank" rel="noopener" href={links.instagram}>Instagram</a>.</p>
+    <p>Aside from content creation, I enjoy building software. I’m currently working to open-source my networking platform, <a target="_blank" rel="noopener" href={links.levyr}>Levyr</a>, because I believe great networking applications shouldn’t cost an arm and a leg.</p>
+    <p>Feel free to reach out at <a target="_blank" rel="noopener" class="email" href={links.email}>ben.e.kronfeld@gmail.com</a>. I’m a quick replier.</p>
   </div>
   <div class="photo">
     <Image
       src={ben}
       alt="Portrait of Ben Kronfeld"
-      width={384}
-      height={360}
-      widths={[320, 384, 640, 768, 1152]}
-      sizes="(max-width: 431.98px) calc(100vw - 48px), (max-width: 899.98px) 384px, (max-width: 1319.98px) 288px, 384px"
+      width={240}
+      height={225}
+      widths={[240, 384, 480, 720, 768, 960, 1152]}
+      sizes="(max-width: 431.98px) calc(100vw - 48px), (max-width: 899.98px) 384px, 480px"
       loading="eager"
       fetchpriority="high"
     />
@@ -28,11 +28,10 @@ import { links } from '../data/links';
 <style>
   .intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 384px;
-    column-gap: 96px;
-    align-items: start;
-    padding-block: 64px;
-    border-bottom: 2px solid var(--text);
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 60px;
+    padding-block: var(--section-space);
+    border-bottom: 0.5px solid var(--rule);
   }
 
   .text {
@@ -46,31 +45,37 @@ import { links } from '../data/links';
     overflow-wrap: anywhere;
   }
 
-  .photo :global(img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 15;
-    object-fit: cover;
-    background: var(--placeholder);
+  /* The photo takes its height from the bio beside it. */
+  .photo {
+    position: relative;
   }
 
-  @media (min-width: 900px) and (max-width: 1319.98px) {
-    .intro {
-      grid-template-columns: minmax(0, 1fr) 288px;
-      column-gap: 48px;
-    }
+  .photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% center;
+    background: var(--placeholder);
   }
 
   @media (max-width: 899.98px) {
     .intro {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 32px;
-      padding-block: 32px;
     }
 
     .photo {
       width: 100%;
       max-width: 384px;
+      margin-inline: auto;
+    }
+
+    .photo :global(img) {
+      position: static;
+      height: auto;
+      aspect-ratio: 16 / 15;
     }
   }
 </style>

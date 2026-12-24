@@ -10,55 +10,53 @@ import { book, video } from '../data/media';
     <div>
       <h3>What I’m reading:</h3>
       <div class="item">
-        <Image
-          class="cover"
-          src={book.image}
-          alt={book.alt}
-          width={180}
-          height={270}
-          widths={[180, 360, 540]}
-          sizes="180px"
-          loading="lazy"
-        />
-        <div class="text">
-          <p><cite>{book.title}</cite></p>
-          <p>by {book.author}</p>
-          <p class="description">{book.description}</p>
-        </div>
+        <a target="_blank" rel="noopener" class="book" href={book.url}>
+          <Image
+            class="cover"
+            src={book.image}
+            alt={book.alt}
+            width={180}
+            height={270}
+            widths={[96, 192, 288, 432, 540]}
+            sizes="(min-width: 900px) 96px, 144px"
+            loading="lazy"
+          />
+        </a>
+        <p class="description">{book.description}</p>
       </div>
     </div>
 
     <div>
       <h3>What I’m watching:</h3>
       <div class="item video">
-        {/* Same destination as the title link, so it is left out of the tab order. */}
-        <a class="thumb" href={video.url} tabindex="-1" aria-hidden="true">
+        <a target="_blank" rel="noopener" class="thumb" href={video.url}>
           <Image
             src={video.image}
             alt={video.alt}
             width={384}
             height={216}
-            widths={[384, 640, 768, 1152, 1280]}
-            sizes="(min-width: 900px) 384px, calc(100vw - 48px)"
+            widths={[256, 512, 768, 1152, 1280]}
+            sizes="(min-width: 900px) 256px, (max-width: 431.98px) calc(100vw - 48px), 384px"
             loading="lazy"
           />
         </a>
-        <div class="text">
-          <p><a class="title" href={video.url}>{video.title}</a></p>
-          <p class="description">{video.description}</p>
-        </div>
+        <p class="description">{video.description}</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  /* Cover and thumbnail always share one height, set by --media-h. */
   .media {
-    padding-block: 64px;
+    --media-h: min(216px, (100vw - 48px) * 9 / 16);
+    position: relative;
+    padding-block: var(--content-space);
   }
 
   h2 {
-    margin-bottom: 32px;
+    position: absolute;
+    top: var(--heading-space);
   }
 
   h3 {
@@ -76,42 +74,37 @@ import { book, video } from '../data/media';
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 24px;
+    gap: 16px;
+  }
+
+  .book {
+    display: block;
+    flex: none;
   }
 
   .cover {
-    flex: none;
-    width: 180px;
-    height: 270px;
+    width: calc(var(--media-h) * 2 / 3);
+    height: var(--media-h);
     object-fit: cover;
     background: var(--placeholder);
   }
 
   /* Drops below the cover when there is less than 200px beside it. */
-  .text {
+  .description {
     flex: 1 1 200px;
     min-width: 0;
-    max-width: 252px;
-  }
-
-  cite {
-    font-style: italic;
-  }
-
-  .description {
-    margin-top: 16px;
+    max-width: 384px;
   }
 
   .thumb {
     display: block;
     flex: none;
-    width: 384px;
+    width: calc(var(--media-h) * 16 / 9);
   }
 
   .thumb :global(img) {
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: var(--media-h);
     object-fit: cover;
     background: var(--placeholder);
   }
@@ -119,34 +112,40 @@ import { book, video } from '../data/media';
   @media (max-width: 899.98px) {
     .video {
       flex-direction: column;
-      align-items: stretch;
     }
 
-    .thumb {
-      width: 100%;
-    }
-
-    .video .text {
+    .video .description {
       flex: none;
-      max-width: none;
-    }
-
-    .item:not(.video) .text {
-      max-width: none;
-    }
-
-    /* Larger tap target without moving the layout. */
-    .title {
-      padding-block: 12px;
     }
   }
 
-  /* The video column is 384 + 24 + 252. The book column takes the rest,
-     which is also 660px at the full 1320px content width. */
-  @media (min-width: 1320px) {
+  /* Book and video side by side, each with its description next to it. */
+  @media (min-width: 900px) {
+    .media {
+      --media-h: 144px; /* 6 lines of description */
+    }
+
     .columns {
-      grid-template-columns: minmax(0, 1fr) 660px;
-      gap: 0;
+      grid-template-columns: auto minmax(0, auto);
+      /* Video sits against the right edge; the leftover space is the gap. */
+      justify-content: space-between;
+      gap: 56px;
+    }
+
+    .item {
+      flex-wrap: nowrap;
+    }
+
+    /* Fixed widths that fit the current text. */
+    .description {
+      flex: none;
+      width: 192px;
+    }
+
+    .video .description {
+      /* As wide as its longest line, so the text ends at the right edge. */
+      flex: 0 1 182px; /* shrinks in narrower windows */
+      width: auto;
     }
   }
 </style>

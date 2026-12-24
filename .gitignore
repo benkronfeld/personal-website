@@ -10,3 +10,6 @@ dist/
 /*.jpeg
 /*.png
 /*.pdf
+
+# Originals kept in Images/ (some carry location data).
+/Images/

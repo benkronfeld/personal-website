@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { timeline, type TimelineEntry } from '../data/timeline';
 
-const BOX = 96;
+const BOX = 54;
 
 /** Source width needed to fill the box, and the densities the source can supply without upscaling. */
 function sizing({ image, fit }: TimelineEntry) {
@@ -27,7 +27,7 @@ function isoMonth(date: string) {
   <ol class="timeline" tabindex="0" aria-label="Experience timeline, scrolls sideways">
     {
       timeline.map((entry) => (
-        <li class:list={['entry', { wide: entry.wide }]}>
+        <li class="entry">
           <time datetime={isoMonth(entry.date)}>{entry.date}</time>
           <div class="row">
             <div class="box" style={entry.background && `background: ${entry.background}`}>
@@ -50,12 +50,14 @@ function isoMonth(date: string) {
 
 <style>
   .experience {
-    padding-block: 64px 8px;
-    border-bottom: 2px solid var(--text);
+    position: relative;
+    padding-block: var(--content-space);
+    border-bottom: 0.5px solid var(--rule);
   }
 
   h2 {
-    margin-bottom: 16px;
+    position: absolute;
+    top: var(--heading-space);
   }
 
   .timeline {
@@ -65,9 +67,8 @@ function isoMonth(date: string) {
   }
 
   .box {
-    width: 96px;
-    height: 96px;
-    border: 2px solid var(--text);
+    width: 54px;
+    height: 54px;
     border-radius: 10%;
     overflow: hidden;
     background: var(--bg);
@@ -88,6 +89,12 @@ function isoMonth(date: string) {
 
   /* Horizontal, side-scrolling */
   @media (min-width: 900px) {
+    /* The list is as tall as the three-line descriptions, but the entries shown
+       first have two. Take that spare line off the bottom so they sit centred. */
+    .experience {
+      padding-bottom: calc(var(--content-space) - 1.5 * var(--fs-body));
+    }
+
     .timeline {
       display: flex;
       align-items: flex-start;
@@ -107,7 +114,7 @@ function isoMonth(date: string) {
     }
 
     .entry {
-      flex: 0 0 min(660px, 100%);
+      flex: 0 0 50%;
       text-align: center;
     }
 
@@ -123,23 +130,23 @@ function isoMonth(date: string) {
       margin-bottom: 24px;
     }
 
-    /* The line, on both sides of the box and 16px short of it (48px + 16px from centre). */
+    /* The line, on both sides of the box and 16px short of it (27px + 16px from centre). */
     .row::before,
     .row::after {
       content: '';
       position: absolute;
-      top: calc(50% - 1px);
-      height: 2px;
+      top: calc(50% - 0.5px);
+      height: 1px;
       background: var(--text);
     }
 
     .row::before {
       left: 0;
-      right: calc(50% + 64px);
+      right: calc(50% + 43px);
     }
 
     .row::after {
-      left: calc(50% + 64px);
+      left: calc(50% + 43px);
       right: 0;
     }
 
@@ -149,30 +156,23 @@ function isoMonth(date: string) {
     }
 
     p {
-      max-width: min(480px, 100% - 32px);
+      /* Same width for every entry, with at least 40px between neighbours. */
+      width: min(372px, 100% - 40px);
       margin-inline: auto;
-    }
-
-    .wide p {
-      max-width: min(600px, 100% - 32px);
     }
   }
 
   /* Vertical: boxes and line down the left, text to the right */
   @media (max-width: 899.98px) {
-    .experience {
-      padding-block: 48px 40px;
-    }
-
     .entry {
       position: relative;
       display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
+      grid-template-columns: 54px minmax(0, 1fr);
       /* The last row takes any spare height, so short text stays together. */
       grid-template-rows: auto auto auto 1fr;
       column-gap: 16px;
       /* Leaves a visible line segment even when the text is short. */
-      min-height: 168px;
+      min-height: 126px;
       padding-bottom: 32px;
     }
 
@@ -195,10 +195,10 @@ function isoMonth(date: string) {
     .entry:not(:last-child)::before {
       content: '';
       position: absolute;
-      top: 112px;
+      top: 70px;
       bottom: 16px;
-      left: 47px;
-      width: 2px;
+      left: 26.5px;
+      width: 1px;
       background: var(--text);
     }
 

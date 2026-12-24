@@ -1,5 +1,5 @@
 ---
-import { navLinks } from '../data/links';
+import IconLinks from './IconLinks.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -8,11 +8,7 @@ const year = new Date().getFullYear();
   <div class="bar">
     <p>© Ben Kronfeld {year}</p>
     <nav aria-label="Footer">
-      <ul>
-        {navLinks.map(({ label, href }) => (
-          <li><a href={href}>{label}</a></li>
-        ))}
-      </ul>
+      <IconLinks />
     </nav>
   </div>
 </footer>
@@ -24,59 +20,16 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 16px 48px;
-    min-height: 144px;
-    padding-block: 24px;
-    border-top: 2px solid var(--text);
+    padding-block: var(--section-space);
+    border-top: 0.5px solid var(--rule);
     font-size: var(--fs-body);
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 48px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    color: var(--text);
-    text-decoration: none;
-    text-underline-offset: 4px;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-
-  a:hover,
-  a:focus-visible {
-    color: var(--accent);
-  }
-
-  @media (min-width: 900px) and (max-width: 1319.98px) {
-    ul {
-      column-gap: 32px;
-    }
   }
 
   @media (max-width: 899.98px) {
     .bar {
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      min-height: 0;
-    }
-
-    ul {
-      gap: 0 16px;
-    }
-
-    a {
-      display: inline-flex;
       align-items: center;
-      min-width: 44px;
-      min-height: 44px;
+      gap: 16px;
     }
   }
 </style>

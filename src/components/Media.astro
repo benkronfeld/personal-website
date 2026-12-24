@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import { book, video } from '../data/media';
+---
+
+<section class="media" aria-labelledby="media-heading">
+  <h2 id="media-heading">Media</h2>
+
+  <div class="columns">
+    <div>
+      <h3>What I’m reading:</h3>
+      <div class="item">
+        <Image
+          class="cover"
+          src={book.image}
+          alt={book.alt}
+          width={180}
+          height={270}
+          widths={[180, 360, 540]}
+          sizes="180px"
+          loading="lazy"
+        />
+        <div class="text">
+          <p><cite>{book.title}</cite></p>
+          <p>by {book.author}</p>
+          <p class="description">{book.description}</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>What I’m watching:</h3>
+      <div class="item video">
+        {/* Same destination as the title link, so it is left out of the tab order. */}
+        <a class="thumb" href={video.url} tabindex="-1" aria-hidden="true">
+          <Image
+            src={video.image}
+            alt={video.alt}
+            width={384}
+            height={216}
+            widths={[384, 640, 768, 1152, 1280]}
+            sizes="(min-width: 900px) 384px, calc(100vw - 48px)"
+            loading="lazy"
+          />
+        </a>
+        <div class="text">
+          <p><a class="title" href={video.url}>{video.title}</a></p>
+          <p class="description">{video.description}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .media {
+    padding-block: 64px;
+  }
+
+  h2 {
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cover {
+    flex: none;
+    width: 180px;
+    height: 270px;
+    object-fit: cover;
+    background: var(--placeholder);
+  }
+
+  /* Drops below the cover when there is less than 200px beside it. */
+  .text {
+    flex: 1 1 200px;
+    min-width: 0;
+    max-width: 252px;
+  }
+
+  cite {
+    font-style: italic;
+  }
+
+  .description {
+    margin-top: 16px;
+  }
+
+  .thumb {
+    display: block;
+    flex: none;
+    width: 384px;
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--placeholder);
+  }
+
+  @media (max-width: 899.98px) {
+    .video {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .thumb {
+      width: 100%;
+    }
+
+    .video .text {
+      flex: none;
+      max-width: none;
+    }
+
+    .item:not(.video) .text {
+      max-width: none;
+    }
+
+    /* Larger tap target without moving the layout. */
+    .title {
+      padding-block: 12px;
+    }
+  }
+
+  /* The video column is 384 + 24 + 252. The book column takes the rest,
+     which is also 660px at the full 1320px content width. */
+  @media (min-width: 1320px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr) 660px;
+      gap: 0;
+    }
+  }
+</style>

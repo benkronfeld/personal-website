@@ -1,0 +1,266 @@
+---
+import { Image } from 'astro:assets';
+import { timeline, type TimelineEntry } from '../data/timeline';
+
+const BOX = 96;
+
+/** Source width needed to fill the box, and the densities the source can supply without upscaling. */
+function sizing({ image, fit }: TimelineEntry) {
+  const ratio = image.width / image.height;
+  // cover: the shorter side fills the box. contain: the longer side does.
+  const needed = BOX * (fit === 'cover' ? Math.max(ratio, 1) : Math.min(ratio, 1));
+  const width = Math.min(Math.round(needed), image.width);
+  const densities = [...new Set([1, 2, 3].map((d) => Math.min(d, image.width / width)))];
+  return { width, densities };
+}
+
+/** "Sep 2021" -> "2021-09" */
+function isoMonth(date: string) {
+  const [month, year] = date.split(' ');
+  const index = 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(month) / 3 + 1;
+  return `${year}-${String(index).padStart(2, '0')}`;
+}
+---
+
+<section class="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <ol class="timeline" tabindex="0" aria-label="Experience timeline, scrolls sideways">
+    {
+      timeline.map((entry) => (
+        <li class:list={['entry', { wide: entry.wide }]}>
+          <time datetime={isoMonth(entry.date)}>{entry.date}</time>
+          <div class="row">
+            <div class="box" style={entry.background && `background: ${entry.background}`}>
+              <Image
+                src={entry.image}
+                alt={entry.alt}
+                {...sizing(entry)}
+                class={entry.fit}
+                draggable="false"
+              />
+            </div>
+          </div>
+          <h3>{entry.title}</h3>
+          <p>{entry.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .experience {
+    padding-block: 64px 8px;
+    border-bottom: 2px solid var(--text);
+  }
+
+  h2 {
+    margin-bottom: 16px;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .box {
+    width: 96px;
+    height: 96px;
+    border: 2px solid var(--text);
+    border-radius: 10%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .box img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .box img.contain {
+    object-fit: contain;
+  }
+
+  .box img.cover {
+    object-fit: cover;
+  }
+
+  /* Horizontal, side-scrolling */
+  @media (min-width: 900px) {
+    .timeline {
+      display: flex;
+      align-items: flex-start;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+
+    .timeline::-webkit-scrollbar {
+      display: none;
+    }
+
+    .timeline.dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .entry {
+      flex: 0 0 min(660px, 100%);
+      text-align: center;
+    }
+
+    time {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .row {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    /* The line, on both sides of the box and 16px short of it (48px + 16px from centre). */
+    .row::before,
+    .row::after {
+      content: '';
+      position: absolute;
+      top: calc(50% - 1px);
+      height: 2px;
+      background: var(--text);
+    }
+
+    .row::before {
+      left: 0;
+      right: calc(50% + 64px);
+    }
+
+    .row::after {
+      left: calc(50% + 64px);
+      right: 0;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      padding-inline: 16px;
+    }
+
+    p {
+      max-width: min(480px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    .wide p {
+      max-width: min(600px, 100% - 32px);
+    }
+  }
+
+  /* Vertical: boxes and line down the left, text to the right */
+  @media (max-width: 899.98px) {
+    .experience {
+      padding-block: 48px 40px;
+    }
+
+    .entry {
+      position: relative;
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      /* The last row takes any spare height, so short text stays together. */
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: 16px;
+      /* Leaves a visible line segment even when the text is short. */
+      min-height: 168px;
+      padding-bottom: 32px;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+    }
+
+    .row {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    time,
+    h3,
+    p {
+      grid-column: 2;
+    }
+
+    /* From 16px under this box to 16px above the next one. */
+    .entry:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 112px;
+      bottom: 16px;
+      left: 47px;
+      width: 2px;
+      background: var(--text);
+    }
+
+    .entry:last-child {
+      min-height: 0;
+      padding-bottom: 0;
+    }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLOListElement>('.timeline');
+
+  if (list) {
+    const vertical = window.matchMedia('(max-width: 899.98px)');
+
+    // In the vertical layout nothing scrolls sideways, so it is not a tab stop.
+    const syncLayout = () => {
+      if (vertical.matches) {
+        list.removeAttribute('tabindex');
+        list.setAttribute('aria-label', 'Experience timeline');
+      } else {
+        list.tabIndex = 0;
+        list.setAttribute('aria-label', 'Experience timeline, scrolls sideways');
+      }
+    };
+    vertical.addEventListener('change', syncLayout);
+    syncLayout();
+
+    // Arrow keys scroll natively; Home and End need help on a sideways scroller.
+    list.addEventListener('keydown', (event) => {
+      if (vertical.matches || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'Home' && event.key !== 'End') return;
+      event.preventDefault();
+      list.scrollLeft = event.key === 'Home' ? 0 : list.scrollWidth;
+    });
+
+    // Drag to scroll, mouse only: touch and trackpad already scroll natively.
+    let startX = 0;
+    let startScroll = 0;
+    let pointer: number | null = null;
+
+    list.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (list.scrollWidth <= list.clientWidth) return;
+      event.preventDefault(); // no text selection or image drag
+      pointer = event.pointerId;
+      startX = event.clientX;
+      startScroll = list.scrollLeft;
+      list.setPointerCapture(pointer); // keeps events coming outside the list
+      list.classList.add('dragging');
+    });
+
+    list.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== pointer) return;
+      list.scrollLeft = startScroll - (event.clientX - startX);
+    });
+
+    // Fires after pointerup and pointercancel, and if capture is lost any other way.
+    list.addEventListener('lostpointercapture', () => {
+      pointer = null;
+      list.classList.remove('dragging');
+    });
+  }
+</script>

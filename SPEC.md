@@ -122,7 +122,7 @@ font-family: 'Akt', sans-serif;
 - Content max-width 825px, centered, 60px side padding (945px overall). Page height follows content.
 - Header: name left, icons right, 1.5px gray rule below.
 - Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, positioned 55% from the left). 0.5px gray rule below.
-- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
+- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
 - Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide; the video description is 182px wide, shrinking in narrower windows, and ends at the right edge. 16px gap between image and text, at least 56px between the two columns.
 - Footer: 0.5px gray rule above, copyright left, icons right.
 
@@ -131,7 +131,7 @@ font-family: 'Akt', sans-serif;
 - Header: name, then icons, centered.
 - Intro: photo below the text, centered, full width up to 384px, 16:15.
 - Timeline: **vertical**, image boxes and line down the left, date/title/description to the right, with the top of the date level with the top of the box. No sideways scrolling.
-- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 with 6 lines of text, the thumbnail 171×96 with 5 lines at line-height 1.2 (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes.
+- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 with 6 lines of text, the thumbnail 160×96 (sides slightly cropped) with 4 lines (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes.
 - Footer: copyright above icons, centered.
 - No horizontal page scroll at any width from 320px up.
 

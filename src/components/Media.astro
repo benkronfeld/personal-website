@@ -129,11 +129,12 @@ import { book, video } from '../data/media';
     }
 
     .video {
-      --media-h: calc(96 * var(--u)); /* 5 tighter lines of description */
+      --media-h: calc(96 * var(--u)); /* 4 lines of description */
     }
 
-    .video .description {
-      line-height: 1.2;
+    /* Slightly narrower than 16:9 (sides cropped), so the text fits 4 lines. */
+    .thumb {
+      width: calc(160 * var(--u));
     }
   }
 

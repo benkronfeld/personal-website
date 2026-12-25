@@ -15,8 +15,12 @@ export interface TimelineEntry {
   image: ImageMetadata;
   alt: string;
   fit: 'contain' | 'cover';
-  /** Image box fill, for `contain` images that have their own background. */
+  /** Image box fill: the image’s own background colour, when it isn’t white. */
   background?: string;
+  /** Fade the image’s edges into the fill, where its background isn’t one flat colour. */
+  feather?: boolean;
+  /** Size of the image relative to the box, when not the usual 0.75. */
+  scale?: number;
 }
 
 /** Oldest first. */
@@ -45,6 +49,7 @@ export const timeline: TimelineEntry[] = [
     image: lumegrip,
     alt: 'Lumegrip logo',
     fit: 'cover',
+    background: '#000',
   },
   {
     date: 'Jun 2025',
@@ -54,6 +59,7 @@ export const timeline: TimelineEntry[] = [
     image: radiance,
     alt: 'Radiance logo',
     fit: 'cover',
+    background: '#191919',
   },
   {
     date: 'Aug 2025',
@@ -72,6 +78,8 @@ export const timeline: TimelineEntry[] = [
     image: aiClub,
     alt: 'Lehigh AI club logo',
     fit: 'cover',
+    background: '#46190a',
+    feather: true,
   },
   {
     date: 'Dec 2026',
@@ -80,14 +88,17 @@ export const timeline: TimelineEntry[] = [
     image: contentCreation,
     alt: 'Ben’s Instagram profile photo',
     fit: 'cover',
+    background: '#000',
   },
   {
-    date: 'Jan 2027',
+    date: 'Dec 2026',
     title: 'Levyr',
     description:
-      'Building Levyr, an open-source networking platform to replace expensive outreach tools.',
+      'Built Levyr, a personal networking and outreach platform to replace expensive existing tools.',
     image: levyr,
     alt: 'Levyr icon',
     fit: 'cover',
+    background: '#000',
+    scale: 0.9375, // 25% larger than the others
   },
 ];

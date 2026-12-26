@@ -101,13 +101,13 @@ Section heading "Media", then "What I’m reading:" and "What I’m watching:". 
 --text: #000000;
 --accent: #0F52BA;      /* sapphire */
 --instagram: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
---iridescent: linear-gradient(135deg, #ff8575 0%, #ff866f 1.4%, #ff866a 2.8%, #ff8764 4.3%, #ff875d 5.7%, #ff8856 7.1%, #ff894e 8.5%, #ff8946 9.9%, #fe8a3d 11.3%, #fd8c34 12.8%, #fc8d29 14.2%, #fb8e1b 15.6%, #f99000 17%, #f49300 18.3%, #f09700 19.7%, #ec9a00 21%, #e79c00 22.3%, #e39f00 23.7%, #dfa100 25%, #dba400 26.3%, #d7a600 27.7%, #d3a800 29%, #ceab00 30.3%, #caad00 31.7%, #c5af00 33%, #bfb200 34.4%, #b9b400 35.8%, #b3b700 37.3%, #abb900 38.7%, #a3bc00 40.1%, #9abf00 41.5%, #8fc200 42.9%, #82c500 44.3%, #71c900 45.8%, #5dcc18 47.2%, #42cf2b 48.6%, #00d23a 50%, #00d06b 51.4%, #00ce85 52.8%, #00cc98 54.3%, #00cba6 55.7%, #00cab2 57.1%, #00c8bd 58.5%, #00c7c7 59.9%, #00c5d0 61.3%, #00c4da 62.8%, #00c2e3 64.2%, #00c0ee 65.6%, #00befa 67%, #29bcfd 68.3%, #3ebaff 69.7%, #51b7ff 71%, #5eb5ff 72.3%, #6ab3ff 73.7%, #73b1ff 75%, #7cafff 76.3%, #83adff 77.7%, #8aabff 79%, #91a8ff 80.3%, #98a6ff 81.7%, #9ea4ff 83%, #a3a2ff 84.4%, #a8a0ff 85.8%, #ad9eff 87.3%, #b29bff 88.7%, #b899ff 90.1%, #bd96ff 91.5%, #c393ff 92.9%, #c98fff 94.3%, #d08bff 95.8%, #d787ff 97.2%, #df81ff 98.6%, #e77aff 100%);
+--purple: #6D4AFF;
 --placeholder: #F0F0F0;
 --rule: #808080;        /* section lines */
 font-family: 'Akt', sans-serif;
 ```
-- At rest the only colour in the text is on the three bio links: Instagram has the Instagram gradient, Levyr the iridescent gradient, the email address sapphire. Otherwise sapphire appears only on hover or keyboard focus: the name, icons and focus outlines.
-- The favicon and touch icon are a plain square, no initials or other mark, filled with the `--iridescent` gradient.
+- At rest the only colour in the text is on the three bio links: Instagram has the Instagram gradient, Levyr purple (`--purple`), the email address sapphire. Otherwise sapphire appears only on hover or keyboard focus: the name, icons and focus outlines.
+- The favicon and touch icon are a plain square, no initials or other mark, filled with the iridescent gradient defined in `public/favicon.svg` (sRGB stops for an oklch rainbow).
 - Name: 40px / 400 / line-height 1.2
 - Section headings (Experience, Media): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)

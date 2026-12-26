@@ -68,7 +68,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 >
 > Feel free to reach out at [ben.e.kronfeld@gmail.com]. I’m a quick replier.
 
-Link "Levyr" (underlined) to https://www.levyr.network/.
+Link "Levyr" to https://www.levyr.network/.
 
 ### Experience (oldest first)
 | # | Date | Title | Description | Image |
@@ -86,8 +86,8 @@ Link "Levyr" (underlined) to https://www.levyr.network/.
 Section heading "Media", then "What I’m reading:" and "What I’m watching:". The titles and author below are used in alt text only; they are not shown.
 - **What I’m reading:** *Burn Rate: Launching a Startup and Losing My Mind* by Andy Dunn. Cover: `burnrate.jpg`. Cover links to https://www.barnesandnoble.com/w/burn-rate-andy-dunn/1139996505
   > Recounts how Andy Dunn built Bonobos while living with bipolar disorder, and what that showed him about startup pressure and mental health.
-- **What I’m watching:** *How to build a personal brand from zero*. Thumbnail: `minothumbnail.jpg`. Thumbnail links to https://www.youtube.com/watch?v=_Z2_xCCmmiE
-  > Content expert Mino Lee shows how to build a personal brand in 2027.
+- **What I’m watching:** *The Social Network*. Image: `maxresdefault.jpg`, with a near-square crop below 900px (top stretched so the whole title fits). The image links to https://www.imdb.com/title/tt1285016/
+  > Follows Mark Zuckerberg’s creation of Facebook and the two lawsuits that fractured his friendships.
 
 ### Footer
 © Ben Kronfeld 2026 · the same four icon links as the header
@@ -99,17 +99,20 @@ Section heading "Media", then "What I’m reading:" and "What I’m watching:". 
 ```css
 --bg: #FFFFFF;
 --text: #000000;
---accent: #0F52BA;      /* sapphire: hover/focus only */
+--accent: #0F52BA;      /* sapphire */
+--instagram: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
+--iridescent: linear-gradient(135deg, #ff8575 0%, #ff866f 1.4%, #ff866a 2.8%, #ff8764 4.3%, #ff875d 5.7%, #ff8856 7.1%, #ff894e 8.5%, #ff8946 9.9%, #fe8a3d 11.3%, #fd8c34 12.8%, #fc8d29 14.2%, #fb8e1b 15.6%, #f99000 17%, #f49300 18.3%, #f09700 19.7%, #ec9a00 21%, #e79c00 22.3%, #e39f00 23.7%, #dfa100 25%, #dba400 26.3%, #d7a600 27.7%, #d3a800 29%, #ceab00 30.3%, #caad00 31.7%, #c5af00 33%, #bfb200 34.4%, #b9b400 35.8%, #b3b700 37.3%, #abb900 38.7%, #a3bc00 40.1%, #9abf00 41.5%, #8fc200 42.9%, #82c500 44.3%, #71c900 45.8%, #5dcc18 47.2%, #42cf2b 48.6%, #00d23a 50%, #00d06b 51.4%, #00ce85 52.8%, #00cc98 54.3%, #00cba6 55.7%, #00cab2 57.1%, #00c8bd 58.5%, #00c7c7 59.9%, #00c5d0 61.3%, #00c4da 62.8%, #00c2e3 64.2%, #00c0ee 65.6%, #00befa 67%, #29bcfd 68.3%, #3ebaff 69.7%, #51b7ff 71%, #5eb5ff 72.3%, #6ab3ff 73.7%, #73b1ff 75%, #7cafff 76.3%, #83adff 77.7%, #8aabff 79%, #91a8ff 80.3%, #98a6ff 81.7%, #9ea4ff 83%, #a3a2ff 84.4%, #a8a0ff 85.8%, #ad9eff 87.3%, #b29bff 88.7%, #b899ff 90.1%, #bd96ff 91.5%, #c393ff 92.9%, #c98fff 94.3%, #d08bff 95.8%, #d787ff 97.2%, #df81ff 98.6%, #e77aff 100%);
 --placeholder: #F0F0F0;
 --rule: #808080;        /* section lines */
 font-family: 'Akt', sans-serif;
 ```
-- Sapphire appears **only** on hover or keyboard focus: the name, links, icons and focus outlines. Nothing is blue at rest.
+- At rest the only colour in the text is on the three bio links: Instagram has the Instagram gradient, Levyr the iridescent gradient, the email address sapphire. Otherwise sapphire appears only on hover or keyboard focus: the name, icons and focus outlines.
+- The favicon and touch icon are a plain square, no initials or other mark, filled with the `--iridescent` gradient.
 - Name: 40px / 400 / line-height 1.2
 - Section headings (Experience, Media): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)
 - Header and footer links: icons in a 30px box, 40px apart, black at rest, sapphire on hover
-- Links in body text are underlined.
+- Bio links are not underlined at rest. On hover or keyboard focus a 1.5px underline in the link's own colour wipes in from left to right (0.3s; instant with reduced motion). In forced-colors mode they are plain underlined links.
 - Every link opens in a new tab (`target="_blank" rel="noopener"`).
 
 ### Section spacing
@@ -123,7 +126,7 @@ font-family: 'Akt', sans-serif;
 - Header: name left, icons right, 1.5px gray rule below.
 - Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, positioned 55% from the left). 0.5px gray rule below.
 - Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
-- Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide; the video description is 182px wide, shrinking in narrower windows, and ends at the right edge. 16px gap between image and text, at least 56px between the two columns.
+- Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide and the film description 156px, so each is 6 lines, as tall as its image. 16px gap between image and text, at least 56px between the two columns.
 - Footer: 0.5px gray rule above, copyright left, icons right.
 
 ### Phone and smaller screens (below 900px)
@@ -131,7 +134,7 @@ font-family: 'Akt', sans-serif;
 - Header: name, then icons, centered.
 - Intro: photo below the text, centered, full width up to 384px, 16:15.
 - Timeline: **vertical**, image boxes and line down the left, date/title/description to the right, with the top of the date level with the top of the box. No sideways scrolling.
-- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 with 6 lines of text, the thumbnail 160×96 (sides slightly cropped) with 4 lines (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes.
+- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 and the film image 156×144, each with 6 lines of text (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes.
 - Footer: copyright above icons, centered.
 - No horizontal page scroll at any width from 320px up.
 

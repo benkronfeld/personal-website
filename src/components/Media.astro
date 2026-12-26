@@ -1,6 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { book, video } from '../data/media';
+
+const narrow = await getImage({ src: video.imageNarrow, widths: [192, 312, 468, 624, 910] });
 ---
 
 <section class="media" aria-labelledby="media-heading">
@@ -30,15 +32,18 @@ import { book, video } from '../data/media';
       <h3>What I’m watching:</h3>
       <div class="item video">
         <a target="_blank" rel="noopener" class="thumb" href={video.url}>
-          <Image
-            src={video.image}
-            alt={video.alt}
-            width={384}
-            height={216}
-            widths={[256, 512, 768, 1152, 1280]}
-            sizes="(min-width: 900px) 256px, 190px"
-            loading="lazy"
-          />
+          <picture>
+            <source media="(max-width: 899.98px)" srcset={narrow.srcSet.attribute} sizes="172px" />
+            <Image
+              src={video.image}
+              alt={video.alt}
+              width={384}
+              height={216}
+              widths={[256, 512, 768, 1152, 1280]}
+              sizes="256px"
+              loading="lazy"
+            />
+          </picture>
         </a>
         <p class="description">{video.description}</p>
       </div>
@@ -128,13 +133,9 @@ import { book, video } from '../data/media';
       font-size: calc(16 * var(--u));
     }
 
-    .video {
-      --media-h: calc(96 * var(--u)); /* 4 lines of description */
-    }
-
-    /* Slightly narrower than 16:9 (sides cropped), so the text fits 4 lines. */
+    /* The narrow crop, leaving the description room to fit 6 lines. */
     .thumb {
-      width: calc(160 * var(--u));
+      width: calc(156 * var(--u));
     }
   }
 
@@ -162,9 +163,7 @@ import { book, video } from '../data/media';
     }
 
     .video .description {
-      /* As wide as its longest line, so the text ends at the right edge. */
-      flex: 0 1 182px; /* shrinks in narrower windows */
-      width: auto;
+      width: 156px;
     }
   }
 </style>

@@ -7,9 +7,9 @@ import { links } from '../data/links';
 <section class="intro" aria-label="Introduction">
   <div class="text">
     <p>I’m Ben Kronfeld, a 19-year-old content creator and aspiring founder from New Jersey, USA.</p>
-    <p>In the fall, I realized I wanted to work in a startup environment. Now, I’m documenting my journey on <a target="_blank" rel="noopener" href={links.instagram}>Instagram</a>.</p>
-    <p>Aside from content creation, I enjoy building software. I recently built my own networking and outreach platform, <a target="_blank" rel="noopener" href={links.levyr}>Levyr</a>, because I believe great networking applications shouldn’t cost an arm and a leg.</p>
-    <p>Feel free to reach out at <a target="_blank" rel="noopener" class="email" href={links.email}>ben.e.kronfeld@gmail.com</a>. I’m a quick replier.</p>
+    <p>In the fall, I realized I wanted to work in a startup environment. Now, I’m documenting my journey on <a target="_blank" rel="noopener" class="fancy instagram" href={links.instagram}>Instagram</a>.</p>
+    <p>Aside from content creation, I enjoy building software. I recently built my own networking and outreach platform, <a target="_blank" rel="noopener" class="fancy levyr" href={links.levyr}>Levyr</a>, because I believe great networking applications shouldn’t cost an arm and a leg.</p>
+    <p>Feel free to reach out at <a target="_blank" rel="noopener" class="fancy email" href={links.email}>ben.e.kronfeld@gmail.com</a>. I’m a quick replier.</p>
   </div>
   <div class="photo">
     <Image
@@ -41,8 +41,56 @@ import { links } from '../data/links';
     min-width: 0;
   }
 
+  /* Two background layers: the first colours the text, the second is the
+     underline that wipes in from the left on hover and focus. */
+  .fancy {
+    color: transparent;
+    text-decoration: none;
+    /* The gradient only paints inside the box, so give the last letter's edge
+       room; the margin cancels it out so the text doesn't move. */
+    padding-inline: 0.1em;
+    margin-inline: -0.1em;
+    background-image: var(--fill), var(--fill);
+    background-repeat: no-repeat;
+    background-position: 0 0, 0 100%;
+    background-size: 100% 100%, 0 1.5px;
+    background-clip: text, border-box;
+    transition: background-size 0.3s ease;
+  }
+
+  .fancy:hover,
+  .fancy:focus-visible {
+    color: transparent;
+    background-size: 100% 100%, 100% 1.5px;
+  }
+
+  .instagram {
+    --fill: var(--instagram);
+  }
+
+  .levyr {
+    --fill: var(--iridescent);
+  }
+
   .email {
+    --fill: linear-gradient(var(--accent), var(--accent));
     overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fancy {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fancy,
+    .fancy:hover,
+    .fancy:focus-visible {
+      color: LinkText;
+      background-image: none;
+      text-decoration: underline;
+    }
   }
 
   /* The photo takes its height from the bio beside it. */

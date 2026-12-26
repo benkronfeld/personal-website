@@ -1,5 +1,6 @@
 import burnRate from '../assets/burn-rate.jpg';
-import watching from '../assets/watching.jpg';
+import watching from '../assets/social-network.jpg';
+import watchingNarrow from '../assets/social-network-narrow.jpg';
 
 export const book = {
   title: 'Burn Rate: Launching a Startup and Losing My Mind',
@@ -12,9 +13,11 @@ export const book = {
 };
 
 export const video = {
-  title: 'How to build a personal brand from zero',
-  description: 'Content expert Mino Lee shows how to build a personal brand in 2027.',
-  url: 'https://www.youtube.com/watch?v=_Z2_xCCmmiE',
+  title: 'The Social Network',
+  description: 'Follows Mark Zuckerberg’s creation of Facebook and the two lawsuits that fractured his friendships.',
+  url: 'https://www.imdb.com/title/tt1285016/',
   image: watching,
-  alt: 'Thumbnail for How to build a personal brand from zero',
+  // Near-square crop for small screens that keeps the whole title.
+  imageNarrow: watchingNarrow,
+  alt: 'Title art for The Social Network',
 };

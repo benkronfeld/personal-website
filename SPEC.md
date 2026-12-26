@@ -107,7 +107,7 @@ Section heading "Media", then "What I’m reading:" and "What I’m watching:". 
 font-family: 'Akt', sans-serif;
 ```
 - At rest the only colour in the text is on the three bio links: Instagram has the Instagram gradient, Levyr purple (`--purple`), the email address sapphire. Otherwise sapphire appears only on hover or keyboard focus: the name, icons and focus outlines.
-- The favicon and touch icon are a plain square, no initials or other mark, filled with the iridescent gradient defined in `public/favicon.svg` (sRGB stops for an oklch rainbow).
+- The favicon and touch icon are a plain square, no initials or other mark, filled with `--purple` (#6D4AFF).
 - Name: 40px / 400 / line-height 1.2
 - Section headings (Experience, Media): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)

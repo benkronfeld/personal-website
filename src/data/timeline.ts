@@ -27,7 +27,7 @@ export interface TimelineEntry {
 export const timeline: TimelineEntry[] = [
   {
     date: 'Sep 2021',
-    title: 'Enroll at Northern Valley Demarest',
+    title: 'Start High School',
     description: 'Played baseball, made some friends, and studied from time to time.',
     image: northernValley,
     alt: 'Northern Valley Demarest logo',
@@ -63,7 +63,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     date: 'Aug 2025',
-    title: 'Enroll at Lehigh',
+    title: 'Start University',
     description:
       'Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved.',
     image: lehigh,
@@ -83,7 +83,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     date: 'Dec 2026',
-    title: 'Content creation',
+    title: 'Content Creation',
     description: 'Started posting content chasing my dream of building or joining a startup full-time.',
     image: contentCreation,
     alt: 'Ben’s Instagram profile photo',

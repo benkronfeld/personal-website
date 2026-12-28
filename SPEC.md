@@ -73,13 +73,13 @@ Link "Levyr" to https://www.levyr.network/.
 ### Experience (oldest first)
 | # | Date | Title | Description | Image |
 |---|---|---|---|---|
-| 1 | Sep 2021 | Enroll at Northern Valley Demarest | Played baseball, made some friends, and studied from time to time. | `nvd.png` |
+| 1 | Sep 2021 | Start High School | Played baseball, made some friends, and studied from time to time. | `nvd.png` |
 | 2 | Sep 2021 | BKron Eats | Started a food review Instagram page. My main identity throughout high school. | `IMG_6679.png` |
 | 3 | Oct 2023 | Lumegrip | Built an e-commerce store selling grip-strength products. $2k in revenue over 7 months. | `LumegripIcon.png` |
 | 4 | Jun 2025 | Growth at Radiance | Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns. | `www.withradiance.com-256x256.png` |
-| 5 | Aug 2025 | Enroll at Lehigh | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
+| 5 | Aug 2025 | Start University | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
 | 6 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
-| 7 | Dec 2026 | Content creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
+| 7 | Dec 2026 | Content Creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
 | 8 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr_Icon_Black.png` |
 
 ### Media

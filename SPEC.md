@@ -64,7 +64,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 >
 > In the fall, I realized I wanted to work in a startup environment. Now, I’m documenting my journey on [Instagram].
 >
-> Aside from content creation, I enjoy building software. I’m currently working to open-source my networking platform, Levyr, because I believe great networking applications shouldn’t cost an arm and a leg.
+> Aside from content creation, I enjoy building software. I recently built my own networking and outreach platform, Levyr, because I believe great networking applications shouldn’t cost an arm and a leg.
 >
 > Feel free to reach out at [ben.e.kronfeld@gmail.com]. I’m a quick replier.
 
@@ -80,7 +80,7 @@ Link "Levyr" to https://www.levyr.network/.
 | 5 | Aug 2025 | Enroll at Lehigh | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
 | 6 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
 | 7 | Dec 2026 | Content creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
-| 8 | Jan 2027 | Levyr | Building Levyr, an open-source networking platform to replace expensive outreach tools. | `Levyr_Icon_Black.png` |
+| 8 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr_Icon_Black.png` |
 
 ### Media
 Section heading "Media", then "What I’m reading:" and "What I’m watching:". The titles and author below are used in alt text only; they are not shown.

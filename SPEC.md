@@ -77,7 +77,7 @@ Link "Levyr" to https://www.levyr.network/.
 | 2 | Jun 2025 | Growth at Radiance | Joined Radiance as a growth intern, making social media campaigns and doing biz dev tasks. | `www.withradiance.com-256x256.png` |
 | 3 | Aug 2025 | Start University | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
 | 4 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
-| 5 | Dec 2026 | Content Creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
+| 5 | Dec 2026 | Content Creation | Started posting content chasing my dream of building or joining a startup full-time. | `Instagram_icon1.png` |
 | 6 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr_Icon_Black.png` |
 
 ### Media
@@ -109,7 +109,7 @@ Section heading "Writing", then:
 font-family: 'Akt', sans-serif;
 ```
 - At rest the only colour in the text is on the three bio links: Instagram has the Instagram gradient, Levyr purple (`--purple`), the email address sapphire. Otherwise sapphire appears only on hover or keyboard focus: the name, icons and focus outlines.
-- The favicon and touch icon are a plain square, no initials or other mark, filled with a mesh gradient: a #FFE500 base under radial fades to transparent at 70% of #FF00C1 (71% 79%), #00FFF0 (28% 79%), #9D00FF (16% 38%), #FFE500 (51% 14%) and #00FF85 (84% 39%), first on top.
+- The favicon and touch icon are a plain square, no initials or other mark, filled with a mesh gradient: a #52D97F base under radial fades to transparent at 70% of #FF4D6D (22% 27%), #52D97F (73% 22%), #FFFFFF (78% 73%) and #FF85A1 (27% 78%), first on top.
 - Name: 40px / 400 / line-height 1.2
 - Section headings (Experience, Media, Writing): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)
@@ -127,7 +127,7 @@ font-family: 'Akt', sans-serif;
 - Content max-width 825px, centered, 60px side padding (945px overall). Page height follows content.
 - Header: name left, icons right, 1.5px gray rule below.
 - Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, centered). 0.5px gray rule below.
-- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
+- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%, and the Instagram icon fills the box; the Instagram and Levyr boxes link to Ben's Instagram and to levyr.network), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
 - Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide and the film description 156px, so each is 6 lines, as tall as its image. 16px gap between image and text, at least 56px between the two columns. 0.5px gray rule below.
 - Writing: one line of text under the heading.
 - Footer: 0.5px gray rule above, copyright left, icons right.
@@ -162,7 +162,7 @@ Originals are kept out of Git. Processed copies, with metadata stripped, are wha
 | `Images/www.withradiance.com-256x256.png` | `radiance.png` | Timeline, `cover` |
 | `Images/LehighLogo.jpg` | `lehigh.jpg` | Timeline, `contain` on a matching brown background (#542104) |
 | `Images/Aiclub.jpg` | `ai-club.jpg` | Timeline, `cover`. Only 150px, so may look soft on high-density screens |
-| `Images/blue_marble.jpg` | `content-creation.jpg` | Timeline, `cover`. Ben's Instagram profile photo |
+| `Instagram_icon1.png` (root) | `instagram.png` | Timeline, `cover`. Its own rounded corners are filled with the gradient, so the box’s 10% radius shapes it |
 | `Images/Levyr_Icon_Black.png` | `levyr.png` | Timeline, `cover` |
 | `Images/burnrate.jpg` | `burn-rate.jpg` | Book cover |
 | `Images/minothumbnail.jpg` | `watching.jpg` | Video thumbnail |

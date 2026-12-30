@@ -3,8 +3,9 @@ import lumegrip from '../assets/lumegrip.png';
 import radiance from '../assets/radiance.png';
 import lehigh from '../assets/lehigh.jpg';
 import aiClub from '../assets/ai-club.jpg';
-import contentCreation from '../assets/content-creation.jpg';
+import instagram from '../assets/instagram.png';
 import levyr from '../assets/levyr.png';
+import { links } from './links';
 
 export interface TimelineEntry {
   date: string;
@@ -19,6 +20,8 @@ export interface TimelineEntry {
   feather?: boolean;
   /** Size of the image relative to the box, when not the usual 0.75. */
   scale?: number;
+  /** Makes the image box a link. */
+  link?: { href: string; label: string };
 }
 
 /** Oldest first. */
@@ -67,10 +70,11 @@ export const timeline: TimelineEntry[] = [
     date: 'Dec 2026',
     title: 'Content Creation',
     description: 'Started posting content chasing my dream of building or joining a startup full-time.',
-    image: contentCreation,
-    alt: 'Ben’s Instagram profile photo',
+    image: instagram,
+    alt: 'Instagram logo',
     fit: 'cover',
-    background: '#000',
+    scale: 1, // the icon is its own tile
+    link: { href: links.instagram, label: 'Instagram' },
   },
   {
     date: 'Dec 2026',
@@ -82,5 +86,6 @@ export const timeline: TimelineEntry[] = [
     fit: 'cover',
     background: '#000',
     scale: 0.9375, // 25% larger than the others
+    link: { href: links.levyr, label: 'Levyr' },
   },
 ];

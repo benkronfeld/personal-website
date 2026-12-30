@@ -26,25 +26,35 @@ function isoMonth(date: string) {
   <h2 id="experience-heading">Experience</h2>
   <ol class="timeline" tabindex="0" aria-label="Experience timeline, scrolls sideways">
     {
-      timeline.map((entry) => (
-        <li class="entry">
-          <time datetime={isoMonth(entry.date)}>{entry.date}</time>
-          <div class="row">
-            <div class="box" style={entry.background && `background: ${entry.background}`}>
-              <Image
-                src={entry.image}
-                alt={entry.alt}
-                {...sizing(entry)}
-                class:list={[entry.fit, { feather: entry.feather }]}
-                style={entry.scale && `--scale: ${entry.scale}`}
-                draggable="false"
-              />
+      timeline.map((entry) => {
+        const Box = entry.link ? 'a' : 'div';
+        const linkProps = entry.link && {
+          href: entry.link.href,
+          'aria-label': entry.link.label,
+          target: '_blank',
+          rel: 'noopener',
+          draggable: 'false' as const,
+        };
+        return (
+          <li class="entry">
+            <time datetime={isoMonth(entry.date)}>{entry.date}</time>
+            <div class="row">
+              <Box class="box" style={entry.background && `background: ${entry.background}`} {...linkProps}>
+                <Image
+                  src={entry.image}
+                  alt={entry.alt}
+                  {...sizing(entry)}
+                  class:list={[entry.fit, { feather: entry.feather }]}
+                  style={entry.scale && `--scale: ${entry.scale}`}
+                  draggable="false"
+                />
+              </Box>
             </div>
-          </div>
-          <h3>{entry.title}</h3>
-          <p>{entry.description}</p>
-        </li>
-      ))
+            <h3>{entry.title}</h3>
+            <p>{entry.description}</p>
+          </li>
+        );
+      })
     }
   </ol>
 </section>
@@ -68,6 +78,7 @@ function isoMonth(date: string) {
   }
 
   .box {
+    display: block;
     width: 54px;
     height: 54px;
     border-radius: 10%;
@@ -264,19 +275,27 @@ function isoMonth(date: string) {
       pointer = event.pointerId;
       startX = event.clientX;
       startScroll = list.scrollLeft;
-      list.setPointerCapture(pointer); // keeps events coming outside the list
-      list.classList.add('dragging');
     });
 
     list.addEventListener('pointermove', (event) => {
       if (event.pointerId !== pointer) return;
+      if (!list.hasPointerCapture(pointer)) {
+        // Released outside the list before a drag began.
+        if (!(event.buttons & 1)) return endDrag();
+        // Capturing only now lets a plain click still reach a link.
+        if (Math.abs(event.clientX - startX) < 5) return;
+        list.setPointerCapture(pointer); // keeps events coming outside the list
+        list.classList.add('dragging');
+      }
       list.scrollLeft = startScroll - (event.clientX - startX);
     });
 
-    // Fires after pointerup and pointercancel, and if capture is lost any other way.
-    list.addEventListener('lostpointercapture', () => {
+    const endDrag = () => {
       pointer = null;
       list.classList.remove('dragging');
-    });
+    };
+    list.addEventListener('pointerup', endDrag);
+    list.addEventListener('pointercancel', endDrag);
+    list.addEventListener('lostpointercapture', endDrag);
   }
 </script>

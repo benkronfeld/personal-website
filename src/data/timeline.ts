@@ -1,6 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import northernValley from '../assets/northern-valley.png';
-import bkronEats from '../assets/bkron-eats.png';
 import lumegrip from '../assets/lumegrip.png';
 import radiance from '../assets/radiance.png';
 import lehigh from '../assets/lehigh.jpg';
@@ -26,22 +24,6 @@ export interface TimelineEntry {
 /** Oldest first. */
 export const timeline: TimelineEntry[] = [
   {
-    date: 'Sep 2021',
-    title: 'Start High School',
-    description: 'Played baseball, made some friends, and studied from time to time.',
-    image: northernValley,
-    alt: 'Northern Valley Demarest logo',
-    fit: 'contain',
-  },
-  {
-    date: 'Sep 2021',
-    title: 'BKron Eats',
-    description: 'Started a food review Instagram page. My main identity throughout high school.',
-    image: bkronEats,
-    alt: 'BKron Eats logo',
-    fit: 'contain',
-  },
-  {
     date: 'Oct 2023',
     title: 'Lumegrip',
     description:
@@ -55,7 +37,7 @@ export const timeline: TimelineEntry[] = [
     date: 'Jun 2025',
     title: 'Growth at Radiance',
     description:
-      'Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns.',
+      'Joined Radiance as a growth intern, making social media campaigns and doing biz dev tasks.',
     image: radiance,
     alt: 'Radiance logo',
     fit: 'cover',

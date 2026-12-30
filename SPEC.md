@@ -9,7 +9,7 @@
 - Don't change the live domain or deploy to production without Ben's approval.
 
 ## 1. Goal
-A simple one-page personal site that shows who Ben is, what he has done, what he's interested in, and how to reach him. Visitors are likely to arrive from Instagram, so phones matter as much as desktop. A writing section comes later.
+A simple one-page personal site that shows who Ben is, what he has done, what he's interested in, and how to reach him. Visitors are likely to arrive from Instagram, so phones matter as much as desktop. Writing is a placeholder section for now.
 
 ## 2. Tech stack
 | Need | Choice |
@@ -34,7 +34,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 │  │  ├─ links.ts       social, resume and email links, with their icons
 │  │  ├─ timeline.ts    experience entries
 │  │  └─ media.ts       current book and video
-│  ├─ components/       Header, IconLinks, Intro, Timeline, Media, Footer
+│  ├─ components/       Header, IconLinks, Intro, Timeline, Media, Writing, Footer
 │  ├─ layouts/Base.astro head, meta, font, global styles
 │  ├─ pages/            index.astro, sitemap.xml.ts
 │  └─ styles/global.css
@@ -43,7 +43,7 @@ A simple one-page personal site that shows who Ben is, what he has done, what he
 ```
 - Updating the timeline or media should mean editing one data file and adding an image.
 - The intro copy is written directly in `Intro.astro`.
-- Writing (**not in this version**): later add a Markdown content collection in `src/content/writing/` and pages at `/writing`. Don't add an empty page or nav link now.
+- Writing is only a placeholder for now. Later add a Markdown content collection in `src/content/writing/` and pages at `/writing`. Don't add a `/writing` page or nav link yet.
 
 ## 4. Page content (use verbatim)
 
@@ -73,14 +73,12 @@ Link "Levyr" to https://www.levyr.network/.
 ### Experience (oldest first)
 | # | Date | Title | Description | Image |
 |---|---|---|---|---|
-| 1 | Sep 2021 | Start High School | Played baseball, made some friends, and studied from time to time. | `nvd.png` |
-| 2 | Sep 2021 | BKron Eats | Started a food review Instagram page. My main identity throughout high school. | `IMG_6679.png` |
-| 3 | Oct 2023 | Lumegrip | Built an e-commerce store selling grip-strength products. $2k in revenue over 7 months. | `LumegripIcon.png` |
-| 4 | Jun 2025 | Growth at Radiance | Joined my step-aunt’s company, Radiance, as a growth intern, making social media campaigns. | `www.withradiance.com-256x256.png` |
-| 5 | Aug 2025 | Start University | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
-| 6 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
-| 7 | Dec 2026 | Content Creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
-| 8 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr_Icon_Black.png` |
+| 1 | Oct 2023 | Lumegrip | Built an e-commerce store selling grip-strength products. $2k in revenue over 7 months. | `LumegripIcon.png` |
+| 2 | Jun 2025 | Growth at Radiance | Joined Radiance as a growth intern, making social media campaigns and doing biz dev tasks. | `www.withradiance.com-256x256.png` |
+| 3 | Aug 2025 | Start University | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
+| 4 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
+| 5 | Dec 2026 | Content Creation | Started posting content chasing my dream of building or joining a startup full-time. | `blue_marble.jpg` |
+| 6 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr_Icon_Black.png` |
 
 ### Media
 Section heading "Media", then "What I’m reading:" and "What I’m watching:". The titles and author below are used in alt text only; they are not shown.
@@ -88,6 +86,10 @@ Section heading "Media", then "What I’m reading:" and "What I’m watching:". 
   > Recounts how Andy Dunn built Bonobos while living with bipolar disorder, and what that showed him about startup pressure and mental health.
 - **What I’m watching:** *The Social Network*. Image: `maxresdefault.jpg`, with a near-square crop below 900px (top stretched so the whole title fits). The image links to https://www.imdb.com/title/tt1285016/
   > Follows Mark Zuckerberg’s creation of Facebook and the two lawsuits that fractured his friendships.
+
+### Writing
+Section heading "Writing", then:
+> On the horizon.
 
 ### Footer
 © Ben Kronfeld 2026 · the same four icon links as the header
@@ -107,9 +109,9 @@ Section heading "Media", then "What I’m reading:" and "What I’m watching:". 
 font-family: 'Akt', sans-serif;
 ```
 - At rest the only colour in the text is on the three bio links: Instagram has the Instagram gradient, Levyr purple (`--purple`), the email address sapphire. Otherwise sapphire appears only on hover or keyboard focus: the name, icons and focus outlines.
-- The favicon and touch icon are a plain square, no initials or other mark, filled with `--purple` (#6D4AFF).
+- The favicon and touch icon are a plain square, no initials or other mark, filled with a mesh gradient: a #FFE500 base under radial fades to transparent at 70% of #FF00C1 (71% 79%), #00FFF0 (28% 79%), #9D00FF (16% 38%), #FFE500 (51% 14%) and #00FF85 (84% 39%), first on top.
 - Name: 40px / 400 / line-height 1.2
-- Section headings (Experience, Media): 20px / 400 / 1.3
+- Section headings (Experience, Media, Writing): 20px / 400 / 1.3
 - Body, timeline titles, media headings, footer: 16px / 300 / 1.5 (media headings 1.3)
 - Header and footer links: icons in a 30px box, 40px apart, black at rest, sapphire on hover
 - Bio links are not underlined at rest. On hover or keyboard focus a 1.5px underline in the link's own colour wipes in from left to right (0.3s; instant with reduced motion). In forced-colors mode they are plain underlined links.
@@ -118,7 +120,7 @@ font-family: 'Akt', sans-serif;
 ### Section spacing
 - Section padding is 57px (44px below 900px), top and bottom, on the intro and footer.
 - The header has that padding on top and half of it at the bottom, so its rule sits closer to the name.
-- Experience and Media: the heading sits 16px under the rule above, inside the top padding, with 32px between heading and content. The content has equal space above and below (74px).
+- Experience, Media and Writing: the heading sits 16px under the rule above, inside the top padding, with 32px between heading and content. The content has equal space above and below (74px).
 - On desktop the timeline has one line (24px) less bottom padding, so the two-line entries shown first look centred.
 
 ### Desktop layout (900px and up)
@@ -126,7 +128,8 @@ font-family: 'Akt', sans-serif;
 - Header: name left, icons right, 1.5px gray rule below.
 - Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, centered). 0.5px gray rule below.
 - Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
-- Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide and the film description 156px, so each is 6 lines, as tall as its image. 16px gap between image and text, at least 56px between the two columns.
+- Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide and the film description 156px, so each is 6 lines, as tall as its image. 16px gap between image and text, at least 56px between the two columns. 0.5px gray rule below.
+- Writing: one line of text under the heading.
 - Footer: 0.5px gray rule above, copyright left, icons right.
 
 ### Phone and smaller screens (below 900px)
@@ -134,7 +137,7 @@ font-family: 'Akt', sans-serif;
 - Header: name, then icons, centered.
 - Intro: photo below the text, centered, full width up to 384px, 16:15.
 - Timeline: **vertical**, image boxes and line down the left, date/title/description to the right, with the top of the date level with the top of the box. No sideways scrolling.
-- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 and the film image 156×144, each with 6 lines of text (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes.
+- Media: book, then video, 48px apart. Each description sits to the right of its image and is as tall as it: the cover is 96×144 and the film image 156×144, each with 6 lines of text (sizes at a 375px screen). Image, gap and description text scale together with the screen width, up to a 360px row, so the lines wrap the same way everywhere. Recheck the heights if a description changes. 0.5px gray rule below.
 - Footer: copyright above icons, centered.
 - No horizontal page scroll at any width from 320px up.
 
@@ -155,8 +158,6 @@ Originals are kept out of Git. Processed copies, with metadata stripped, are wha
 | Original | Used as | Use / handling |
 |---|---|---|
 | `Profile.jpg` (root) | `profile.jpg` | Intro photo. Cropped to 16:15 (1152×1080), head and shoulders, centered |
-| `Images/nvd.png` | `northern-valley.png` | Timeline, `contain` |
-| `Images/IMG_6679.png` | `bkron-eats.png` | Timeline, `contain`. Empty margin cropped so the logo is readable |
 | `Images/LumegripIcon.png` | `lumegrip.png` | Timeline, `cover` |
 | `Images/www.withradiance.com-256x256.png` | `radiance.png` | Timeline, `cover` |
 | `Images/LehighLogo.jpg` | `lehigh.jpg` | Timeline, `contain` on a matching brown background (#542104) |

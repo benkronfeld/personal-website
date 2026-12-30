@@ -124,7 +124,7 @@ font-family: 'Akt', sans-serif;
 ### Desktop layout (900px and up)
 - Content max-width 825px, centered, 60px side padding (945px overall). Page height follows content.
 - Header: name left, icons right, 1.5px gray rule below.
-- Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, positioned 55% from the left). 0.5px gray rule below.
+- Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, centered). 0.5px gray rule below.
 - Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
 - Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide and the film description 156px, so each is 6 lines, as tall as its image. 16px gap between image and text, at least 56px between the two columns.
 - Footer: 0.5px gray rule above, copyright left, icons right.
@@ -154,7 +154,7 @@ Originals are kept out of Git. Processed copies, with metadata stripped, are wha
 
 | Original | Used as | Use / handling |
 |---|---|---|
-| `Images/IMG_1954.jpeg` | `ben.jpg` | Intro photo. Cropped to 16:15, head to thighs, face in frame |
+| `Profile.jpg` (root) | `profile.jpg` | Intro photo. Cropped to 16:15 (1152×1080), head and shoulders, centered |
 | `Images/nvd.png` | `northern-valley.png` | Timeline, `contain` |
 | `Images/IMG_6679.png` | `bkron-eats.png` | Timeline, `contain`. Empty margin cropped so the logo is readable |
 | `Images/LumegripIcon.png` | `lumegrip.png` | Timeline, `cover` |

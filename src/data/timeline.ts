@@ -85,7 +85,7 @@ export const timeline: TimelineEntry[] = [
     alt: 'Levyr icon',
     fit: 'cover',
     background: '#000',
-    scale: 0.9375, // 25% larger than the others
+    scale: 1, // the icon is its own tile
     link: { href: links.levyr, label: 'Levyr' },
   },
 ];

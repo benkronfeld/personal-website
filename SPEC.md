@@ -78,7 +78,7 @@ Link "Levyr" to https://www.levyr.network/.
 | 3 | Aug 2025 | Start University | Enrolled as a business analytics and marketing major. Made friends, joined a frat, and got involved. | `LehighLogo.jpg` |
 | 4 | Aug 2026 | AI Club | Alumni relations chair and Swiss Army knife for Lehigh’s biggest student organization. | `Aiclub.jpg` |
 | 5 | Dec 2026 | Content Creation | Started posting content chasing my dream of building or joining a startup full-time. | `Instagram_icon1.png` |
-| 6 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr_Icon_Black.png` |
+| 6 | Jan 2027 | Levyr | Built Levyr, a personal networking and outreach platform to replace expensive existing tools. | `Levyr Pivot Icon Black Background.jpg` |
 
 ### Media
 Section heading "Media", then "What I’m reading:" and "What I’m watching:". The titles and author below are used in alt text only; they are not shown.
@@ -127,7 +127,7 @@ font-family: 'Akt', sans-serif;
 - Content max-width 825px, centered, 60px side padding (945px overall). Page height follows content.
 - Header: name left, icons right, 1.5px gray rule below.
 - Intro: grid `1fr 240px`, 60px column gap, paragraph gap 24px. The photo is 240px wide and as tall as the bio (cropped to fill, centered). 0.5px gray rule below.
-- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Levyr artwork is 25% larger than the rest, at 93.75%, and the Instagram icon fills the box; the Instagram and Levyr boxes link to Ben's Instagram and to levyr.network), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
+- Experience: horizontal, side-scrolling timeline. Each item is half the content width, centered text, in order: date, 54×54 image box (no border, 10% radius; the artwork is scaled to 75% inside it, on a fill matching the image’s own background; the Instagram and Levyr icons fill the box; the Instagram and Levyr boxes link to Ben's Instagram and to levyr.network), title, description (372px wide, at least 40px between neighbours). A 1px black line runs through the image centers, stopping 16px short of each box. Hidden scrollbar, `cursor: grab`, click-and-drag scrolls. 0.5px gray rule below.
 - Media: book and video side by side, each image with only its description beside it. Cover (2:3) and thumbnail (16:9) are both 144px tall. The book description is 192px wide and the film description 156px, so each is 6 lines, as tall as its image. 16px gap between image and text, at least 56px between the two columns. 0.5px gray rule below.
 - Writing: one line of text under the heading.
 - Footer: 0.5px gray rule above, copyright left, icons right.
@@ -163,7 +163,7 @@ Originals are kept out of Git. Processed copies, with metadata stripped, are wha
 | `Images/LehighLogo.jpg` | `lehigh.jpg` | Timeline, `contain` on a matching brown background (#542104) |
 | `Images/Aiclub.jpg` | `ai-club.jpg` | Timeline, `cover`. Only 150px, so may look soft on high-density screens |
 | `Instagram_icon1.png` (root) | `instagram.png` | Timeline, `cover`. Its own rounded corners are filled with the gradient, so the box’s 10% radius shapes it |
-| `Images/Levyr_Icon_Black.png` | `levyr.png` | Timeline, `cover` |
+| `Levyr Pivot Icon Black Background.jpg` (root) | `levyr.png` | Timeline, `cover`. Fills the box, so the box’s 10% radius shapes its black border |
 | `Images/burnrate.jpg` | `burn-rate.jpg` | Book cover |
 | `Images/minothumbnail.jpg` | `watching.jpg` | Video thumbnail |
 | `square-instagram-brands-solid.png` (root) | `icons/instagram-square.png` | Link icon |

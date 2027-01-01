@@ -157,7 +157,7 @@ Originals are kept out of Git. Processed copies, with metadata stripped, are wha
 
 | Original | Used as | Use / handling |
 |---|---|---|
-| `Profile.jpg` (root) | `profile.jpg` | Intro photo. Cropped to 16:15 (1152×1080), head and shoulders, centered |
+| `Profile Photo.jpg` (root) | `profile.jpg` | Intro photo. Cropped to 16:15 (1152×1080), head and shoulders, centered |
 | `Images/LumegripIcon.png` | `lumegrip.png` | Timeline, `cover` |
 | `Images/www.withradiance.com-256x256.png` | `radiance.png` | Timeline, `cover` |
 | `Images/LehighLogo.jpg` | `lehigh.jpg` | Timeline, `contain` on a matching brown background (#542104) |
